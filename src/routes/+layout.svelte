@@ -6,7 +6,7 @@
 	import AppSidebar from '#lib/components/app-sidebar.svelte';
 	import { ModeWatcher, toggleMode } from 'mode-watcher';
 	import { Button } from '#lib/components/ui/button/index.js';
-	import { Sun, Moon } from '@lucide/svelte';
+	import { Sun, Moon, LogIn } from '@lucide/svelte';
 
 	let { children }: LayoutProps = $props();
 </script>
@@ -31,6 +31,10 @@
 				<span class="text-sm font-medium text-muted-foreground">Enterprise Dashboard</span>
 			</div>
 			<div class="flex items-center gap-3">
+				<Button href="/auth/signin" variant="outline" size="sm">
+					<LogIn class="size-3.5" />
+					Masuk
+				</Button>
 				<Button variant="ghost" size="icon" onclick={toggleMode} title="Toggle Mode Gelap/Terang">
 					<Sun class="size-4 scale-100 rotate-0 transition-all dark:scale-0 dark:-rotate-90" />
 					<Moon

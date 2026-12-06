@@ -1,4 +1,5 @@
 <script lang="ts">
+	import { page } from '$app/state';
 	import * as Sidebar from '#lib/components/ui/sidebar/index.js';
 	import * as DropdownMenu from '#lib/components/ui/dropdown-menu/index.js';
 	import * as Collapsible from '#lib/components/ui/collapsible/index.js';
@@ -21,7 +22,8 @@
 		MessageSquare,
 		Lock,
 		FileText,
-		HelpCircle
+		HelpCircle,
+		ClipboardList
 	} from '@lucide/svelte';
 
 	// 1. Menu Navigasi Utama (dengan Sub-Menu & Badge)
@@ -31,6 +33,12 @@
 			url: '/',
 			icon: LayoutDashboard,
 			badge: 'Baru'
+		},
+		{
+			title: 'Template Input Form',
+			url: '/forms/input-template',
+			icon: ClipboardList,
+			badge: '8 Input'
 		},
 		{
 			title: 'Daftar Tugas',
@@ -171,7 +179,10 @@
 								</Sidebar.MenuItem>
 							{:else}
 								<!-- MODE MELEBAR (NORMAL): BUKA SEBAGAI ACCORDION INLINE -->
-								<Collapsible.Root class="group/collapsible">
+								<Collapsible.Root
+									open={item.subItems.some((sub) => page.url.pathname.startsWith(sub.url))}
+									class="group/collapsible"
+								>
 									<Sidebar.MenuItem>
 										<Collapsible.Trigger>
 											{#snippet child({ props })}
@@ -188,7 +199,10 @@
 											<Sidebar.MenuSub>
 												{#each item.subItems as sub (sub.title)}
 													<Sidebar.MenuSubItem>
-														<Sidebar.MenuSubButton href={sub.url}>
+														<Sidebar.MenuSubButton
+															href={sub.url}
+															isActive={page.url.pathname === sub.url}
+														>
 															<span>{sub.title}</span>
 														</Sidebar.MenuSubButton>
 													</Sidebar.MenuSubItem>
@@ -201,7 +215,10 @@
 						{:else}
 							<!-- MENU TUNGGAL (DENGAN OPSIONAL MENU BADGE) -->
 							<Sidebar.MenuItem>
-								<Sidebar.MenuButton tooltipContent={item.title}>
+								<Sidebar.MenuButton
+									tooltipContent={item.title}
+									isActive={page.url.pathname === item.url}
+								>
 									{#snippet child({ props })}
 										<a href={item.url} {...props}>
 											<item.icon class="size-4" />
@@ -305,8 +322,10 @@
 						</DropdownMenu.Item>
 						<DropdownMenu.Separator />
 						<DropdownMenu.Item class="text-rose-600 focus:text-rose-600">
-							<LogOut class="mr-2 size-4" />
-							Keluar (Logout)
+							<a href="/auth/signin" class="flex w-full items-center">
+								<LogOut class="mr-2 size-4" />
+								Keluar (Logout)
+							</a>
 						</DropdownMenu.Item>
 					</DropdownMenu.Content>
 				</DropdownMenu.Root>
